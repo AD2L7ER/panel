@@ -1,0 +1,38 @@
+AD2L7ER Software Licence
+Copyright (c) 2026 AD2L7ER. All rights reserved.
+SPDX-License-Identifier: LicenseRef-AD2L7ER-Proprietary
+
+1. "The program" is AD2L7ER as its owner publishes it in finished form: the
+   programs for servers, the command that installs them, their documents and
+   pictures.
+
+2. You may, free of charge:
+   - install and run the program on any number of servers that you may use;
+   - serve your own customers and resellers with it, also for money;
+   - keep copies for yourself, and pass on links to the place where the owner
+     publishes it.
+
+3. You need the owner's written permission to:
+   - sell, rent, lend or publish the program itself or a part of it, or offer it
+     under another name;
+   - change it, or remove its names, notices, signatures or checks;
+   - decompile or disassemble it or derive its source code in another way, except
+     where the law allows that without permission.
+
+4. The source code is confidential and is not published. Nothing here gives a
+   right to it.
+
+5. Parts that belong to others keep their own licences, see
+   THIRD_PARTY_LICENSES.txt. Nothing here restricts the rights that those licences
+   give you. OpenVPN, strongSwan, ocserv and the tool of WireGuard are separate
+   programs under the GNU General Public License; the same file tells where their
+   sources are.
+
+6. You are responsible for what you do with the program and for obeying the laws
+   that apply to you. Your rights under this licence end when you break it.
+
+7. THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ITS OWNER
+   SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE
+   PROGRAM OR ITS USE.
