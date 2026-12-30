@@ -199,7 +199,7 @@ A delete needs no id, because deleting twice changes nothing.
 - `nodes` needs at least one node or group. Together they must contain a node that is switched
   on, that customers can see (`visible`) and that has one of the chosen protocols switched on.
   Otherwise the answer is `422 no_nodes`: nobody shall pay for what cannot be used.
-- `protocols` may be left out; the default is all four.
+- `protocols` may be left out; the default is all four, without one for which the hub needs a licence that it does not have.
 - `label` is optional and appears as the note in the owner's panel, where the owner can
   change it. Do not send personal data.
 - The answer is `201` with the subscription object, `link` included, plus `replayed`. It is
@@ -423,7 +423,8 @@ A group in `GET /node-groups`:
 - `customer` and `group_ids` may be left out. `username` is `root` or a user who may use `sudo`.
 - The hub waits up to 5 seconds for the server's SSH. If it does not answer, the request is
   refused with `422 ssh_unreachable`. Otherwise the answer is `202`, and the hub installs our
-  agent and all four protocols, on the owner's usual ports, without waiting for the shop.
+  agent and all four protocols, on the owner's usual ports, without waiting for the shop. A
+  protocol for which the hub needs a licence that it does not have is left out.
 - The password is used for this one installation, is held only in memory and is never stored,
   logged or returned. The shop must not store it either. After the installation the hub no
   longer needs SSH.
@@ -492,7 +493,7 @@ sometimes there and helps programmers; do not show it to customers. `internal` c
 | HTTP | `code` | Send again? |
 |---|---|---|
 | 400 | `invalid_request`: no valid JSON, a wrong type or an unknown field | no; see `field` or `message` |
-| 402 | only for changes: `license_required` if the hub was built to need a licence, `license_limit` if its licence allows no more subscriptions or nodes | when the owner has renewed it |
+| 402 | only for changes: `license_required` if the hub needs a licence that it does not have, with a `field` if that is only for a part, such as `cisco` or `server_groups`; `license_limit` if its licence allows no more subscriptions or nodes | when the owner has renewed it |
 | 403 | `scope_missing`, `post_quantum_required`, `https_required`; `forbidden` or `scope_missing` when a reseller's client wants to manage nodes or to see an installation | no |
 | 404 | `not_found` (also for another client's subscription) | no |
 | 404 | no JSON: the address is wrong, or the token is missing, unknown, expired or revoked | after correcting it, with the same id |

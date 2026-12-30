@@ -105,6 +105,6 @@ You found a fault? Write it under [Issues](https://github.com/AD2L7ER/panel/issu
 
 ## Licence
 
-Using it is free: you may install it on any number of servers and serve your own customers and resellers with it, also for money. Selling or publishing the program itself, changing it, or deriving its source code needs the written permission of its owner: [LICENSE](LICENSE). The source code is not published. All rights reserved by AD2L7ER.
+Using it is free: you may install it on any number of servers and serve your own customers and resellers with it, also for money. Selling or publishing the program itself, changing it, or deriving its source code needs the written permission of its owner: [LICENSE](LICENSE). The source code is not published. A later version may ask for a licence key for single features, new or old ones; what you may do with the version you have stays as it is. All rights reserved by AD2L7ER.
 
 Programs and libraries of others, such as OpenVPN and strongSwan, have licences of their own. [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt) lists them, with the licences and where their sources are. The names and logos of OpenVPN, WireGuard and Cisco belong to their owners, and this project is not affiliated with them.
