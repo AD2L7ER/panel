@@ -14,7 +14,8 @@ A panel to sell and manage VPN on several servers, with four protocols: OpenVPN,
 - **One subscription for everything:** data, time and number of devices count for all four protocols and all servers together. When the data or the time runs out, everything stops at once.
 - **A new server in about a minute:** enter the IP, the SSH port and the password, and the panel installs all four services. The password is not kept, and SSH is not needed again.
 - **Two names for every server:** one with a flag for the panel and the customer's page, and one that the file gets in WireGuard and OpenVPN.
-- **An address of its own for customers:** if your customers come through a tunnel, every server has the address of its tunnel.
+- **Tunnel and direct:** every server can have two addresses for customers, one through a tunnel and one that leads straight to it. Customers find both behind the same link, each with a name of its own.
+- **Real-time protection:** with one tick for each server, dangerous sites, ads and trackers do not open, with nothing to install on the phone. Only L2TP stays off on such a server.
 - **If the hub (the panel itself) is away:** the servers go on with the data and time they were given last. Usage is neither lost nor counted twice.
 - **Resellers:** with a panel address, quota, credit and API key of their own.
 - **Shop:** your website creates and renews customers and reads their usage through one API.
@@ -91,7 +92,7 @@ These commands need root as well:
 
 ## Updates
 
-In the panel, under "Settings", "Updates". The panel looks for a new version every few hours and shows a button that installs it. You can also let it install new versions every night. Customers, servers and settings stay, and the panel updates the other servers by itself. If a new version does not work, the former one comes back by itself.
+In the panel, under "Settings", "Updates". A new version shows itself there within two minutes, with a button that installs it, and a dot beside "Settings" tells you. You can also let the panel install new versions every night. Customers, servers and settings stay, and the panel updates the other servers by itself. If a new version does not work, the former one comes back by itself.
 
 If the panel does not open, run the installation command again.
 

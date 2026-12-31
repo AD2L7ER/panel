@@ -4,9 +4,10 @@ AD2L7ER itself is proprietary, see LICENSE. The parts of it that are listed here
 licences, whose texts follow.
 
 OpenVPN, strongSwan, ocserv and the tool of WireGuard are separate programs. We have built them, and the libraries in
-them, from these sources of their authors. We changed three things in the code: one function of libseccomp has another
+them, from these sources of their authors. We changed five things in the code: one function of libseccomp has another
 name, because ocserv has one of the same name, and since 2026-12-30 ocserv tells its devices "X-CSTP-TCP-Keepalive:
-false", as its authors do in version 1.6.2, and to ask it at least every 120 seconds. The licences of what came out are:
+false", as its authors do in version 1.6.2, tells them to ask it at least every 120 seconds, finds an IPv6 address for
+every device of a user, and gives it to OpenConnect only. The licences of what came out are:
 
   openvpn: GNU General Public License, version 2, with the exceptions that its file COPYING names
   wg: GNU General Public License, version 2
@@ -39,7 +40,7 @@ false", as its authors do in version 1.6.2, and to ask it at least every 120 sec
 
 All these sources, with the scripts that build them, are at
 
-  https://github.com/AD2L7ER/panel/releases/tag/sources-e3764cb7
+  https://github.com/AD2L7ER/panel/releases/tag/sources-2802e9e8
 
 nftables and what else a server needs come from Debian or Ubuntu, with their licences in /usr/share/doc.
 

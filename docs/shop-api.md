@@ -14,10 +14,10 @@ server.**
   is wrong.
 - Sizes are whole numbers of bytes. Times are RFC 3339 in UTC. Ids are strings such as
   `"123"`; do not calculate with them.
-- The hub accepts only TLS 1.3 with the X25519MLKEM768 key exchange on this API. An older TLS
-  cannot connect at all, and another key exchange gets `403 post_quantum_required`. Go 1.24
-  and later offers the right one without any setting. The cipher is AES-256-GCM or
-  ChaCha20-Poly1305, which every usual client offers.
+- The hub accepts only TLS 1.3 with a post-quantum key exchange on this API: X25519MLKEM768,
+  SecP384r1MLKEM1024 or SecP256r1MLKEM768. An older TLS cannot connect at all, and another key
+  exchange gets `403 post_quantum_required`. Go 1.24 and later offers the right one without any
+  setting. The cipher is AES-256-GCM or ChaCha20-Poly1305, which every usual client offers.
 - The hub's address is a domain with a publicly trusted certificate. It must be one for the
   panel: at a domain that is only for the links of customers there is no API.
 - `http://` never works. A valid token gets `403 https_required` there. It has then crossed
@@ -376,9 +376,15 @@ Should that node come back all the same, what it still reports is added even the
   connected go on, but it does not count as a node that can be sold.
 - For a reseller's client `address` and `agent_version` are always empty and `load` is `null`.
   `ports` and `protocols` then have only what the reseller may sell, and `problem` only codes.
-- `customer.address` is what customers connect to. It is separate from the server's own
-  `address` because customers often enter through a tunnel; `null` means that they use the
-  server's own.
+- `customer.address` is the tunnel through which customers enter. It is separate from the server's
+  own `address`. `null` means that there is none: customers connect to the server itself, at
+  `address` or at a direct address that the owner has set in the panel. This API neither shows nor
+  changes the direct one. A tunnel that is blocked can move at any time: send its new address. If
+  it is an IP, customers take their files again, because the former one is in them. If it is a
+  domain, let that lead to the new IP instead, and nothing has to be sent here.
+- A node with a tunnel and a direct address gives every customer two connections, on the same page
+  behind the same `link`. Nothing changes for the shop: it stays one node, and data, time and
+  devices count for both together. `null` for `customer.address` then takes away only the tunnel.
 - `ports` is where the server listens, at most eight for a protocol. Customers' files begin with
   the first. `customer.ports` is for tunnels that use other ports: `{"udp/1194": 443}` tells
   customers to use 443 instead of the server's UDP port 1194, and `{"udp/1194": 0}` that the
@@ -506,6 +512,7 @@ sometimes there and helps programmers; do not show it to customers. `internal` c
 | 422 | `no_nodes`: the nodes and groups contain none that is switched on, visible and has one of the protocols switched on | after fixing the choice, or when a node is there again; with the same id |
 | 422 | `ssh_unreachable` for `ssh.address`; `port_in_use` for `ssh.port` when one of the protocols listens there, or without a field when it is a port of the hub on the same server | after fixing it, with the same id |
 | 422 | `ipv4_required` for `customer.address`: customers cannot connect to IPv6. If the node itself has only an IPv6 address, it needs a `customer.address` | after fixing it |
+| 422 | `same_address` for `customer.address`: the owner has set the same one as the direct address of this node | after fixing it |
 | 422 | with `field`: `required`, `invalid`, `unknown`, `not_allowed`, `out_of_range`, `too_long`, `too_many`, `taken`, `invalid_address` | after fixing the field |
 | 429 | `rate_limited` | after `Retry-After` |
 | 5xx, or no answer | `internal`, `restarting`, or no JSON at all | yes, with the same id |
