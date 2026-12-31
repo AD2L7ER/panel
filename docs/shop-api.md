@@ -65,9 +65,11 @@ keys. The panel shows the base address with a new token. A reseller's shop uses 
 other, but:
 
 - Its token has the first three scopes at most. Managing nodes belongs to the owner and gets `403`.
-- It finds and sells only the nodes and protocols that the owner allows the reseller. Others are
-  refused with `422 unknown` and `422 not_allowed`. Unless all four protocols are allowed, every
+- It finds and sells only the nodes, groups and protocols that the owner allows the reseller. Others
+  are refused with `422 unknown` and `422 not_allowed`. Unless all four protocols are allowed, every
   order has to contain `protocols`.
+- When the owner takes a group away from the reseller, subscriptions with this group keep those of its
+  nodes that the reseller may still sell. `nodes` then has them one by one in `node_ids`.
 - Sales count against the reseller's limits and credit, as in the panel. What goes beyond them gets
   `409` with `credit_too_low` or a code that begins with `reseller_`; `quota_required` means that
   this reseller cannot sell unlimited data. Requests that are refused or repeated cost nothing.
